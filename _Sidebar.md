@@ -1,2 +1,2 @@
-1. # Data Sources
-2. # Installation Guide
+- # [Data Sources](https://github.com/p17griv/neobook/wiki/Data-Sources)
+- # [Installation Guide](https://github.com/p17griv/neobook/wiki/Installation-Guide)

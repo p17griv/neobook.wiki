@@ -16,6 +16,7 @@
     - ```python insert_users.py``` command
 8. Run the 'insert_posts.py' with: (Creates posts with random content for each user)
     - ```python insert_posts.py``` command
+    - give the minimum and maximum number of users' posts
 #### Running NeoBook - App
 9. Copy the 'app' folder (or only the contents of the folder) to 'htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
 10. Install '[Composer](https://getcomposer.org/download/) Dependency Manager for PHP' (on Windows)

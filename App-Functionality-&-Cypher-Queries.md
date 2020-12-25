@@ -38,7 +38,7 @@ Users are able to:
 5. #### Watch all posts of users that follows
    Cypher Query | Description
    ------------ | ------------
-   CALL { MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p AS posts <br/> UNION <br/> MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[:FOLLOWS]->(m:User) <br/> MATCH (m)-[:UPLOADS]->(p:Post) RETURN p AS posts } <br/> RETURN posts ORDER BY posts.timestamp DESC LIMIT 50; | Get 50 posts of all follows of current user (included logged-in user's posts) ordered by post time.
+   CALL { MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p AS posts <br/> UNION <br/> MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[:FOLLOWS]->(m:User) <br/> MATCH (m)-[:UPLOADS]->(p:Post) RETURN p AS posts } <br/> RETURN posts ORDER BY posts.timestamp DESC LIMIT 50; | Get the 50 most recent posts of all follows of current user (included logged-in user's posts) ordered by post time.
    MATCH (u)-[:UPLOADS]->(p:Post) WHERE p.id = ```current post's id``` RETURN u.id, u.profileImageUrl, u.fullname; | Get the user-owner of current post
 
 6. #### Watch overall statistics
@@ -51,7 +51,24 @@ Users are able to:
    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[r:FOLLOWS]->(m:User) RETURN count(m) as nf; | Get the number of follows.
    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[r:FOLLOWS]->(m:User) RETURN m ORDER BY m.fullname LIMIT 6"; // Get 6 follows of current user.
 
-7. #### Watch overall statistics
-   ##### User watches the number of posts created, the number of posts' images, the total posts' likes and the number of followers and follows.
+7. #### Search for app's users
+   ##### User is able to search for other NeoBook users by typing a name in the search bar at the navigation menu.
    Cypher Query | Description
    ------------ | ------------
+   MATCH (u:User) WHERE u.fullname =~ '(?i)```search term```.*' RETURN u LIMIT 5; | Get the 5 first fullnames that are equal or start with given term (Case-insensitive).
+
+8. #### Follow a user
+   ##### User is able to follow other NeoBook users when visiting their profiles.
+   Cypher Query | Description
+   ------------ | ------------
+   MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (m:User) WHERE m.id = ```user's id of current profile``` <br/> MATCH (u)-[:FOLLOWS]->(m) RETURN count(m) as cm; | Check if logged-in user follows user of current profile.
+   MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (m:User) WHERE m.id = ```user's id of current profile``` <br/> CREATE (u)-[:FOLLOWS]->(m); | Logged-in user follows user of current profile.
+   MATCH (u:User)-[r:FOLLOWS]->(m:User) WHERE u.id = ```logged-in user's id``` <br/> and m.id = ```user's id of current profile``` <br/> DELETE r; | Logged-in user unfollows user of current profile.
+
+9. #### Watch all user's posts of current profile
+   ##### User is able to watch all users' posts when visiting their profile pages or all his/her own posts when they're visiting their profile.
+   Cypher Query | Description
+   ------------ | ------------
+   MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p ORDER BY p.timestamp DESC LIMIT 50; | Get the 50 most recent user's posts of current profile ordered by post time.
+   MATCH (u)-[:UPLOADS]->(p:Post) WHERE p.id = ```current post's id``` RETURN u.id, u.profileImageUrl, u.fullname; | Get the user-owner of current post.
+   

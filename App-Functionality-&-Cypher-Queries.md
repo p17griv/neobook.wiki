@@ -21,7 +21,7 @@ Users are able to:
    MATCH (u:User) RETURN MAX(u.id) AS mx; | Get the maximum value of users' id in the database in order to create new user's id.
    CREATE (u:User { id: ```Max id + 1```, fullname: '```First & Last Name```', email: '```Email```', gender: '```Gender```', birthDate: '```Birth Date```', password: '```Password (hashed)```', profileImageUrl: 'https://www.nailseatowncouncil.gov.uk/wp-content/uploads/blank-profile-picture-973460_1280.jpg'}); | Create the new user with all given information as properties.
 
-3. #### Watch app's users who live in the same city
+3. #### Watch other app's users who live in the same city
    Cypher Query | Description
    ------------ | ------------
    MATCH (u:User) WHERE u.id = ```id``` RETURN u.city; | Get logged-in user's city.

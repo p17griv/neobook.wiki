@@ -114,4 +114,18 @@ Users are able to:
     ------------ | ------------
     MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.profileImageUrl = '```newProfileImageUrl```'; | Update user's profile image URL.
 
-16. 
+16. #### Change his/her email
+    ##### User is able to change his/her Email ```email```.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.email = '```new email```' RETURN u.email; | Get a user email from database that's equal to the given email in order to check if it already exists.
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.email = '```new email```'; | Update user's email.
+
+17. #### Change his/her password
+    ##### User is able to change his/her Password ```password``` by giving a new password and the old password for authentication.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` RETURN u.password; | Get the hash of current user's password in order to check if it matches with the given one.
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.password = '```new password (hashed)'; | Update user's password.
+
+***

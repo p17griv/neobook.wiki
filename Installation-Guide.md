@@ -1,7 +1,9 @@
+***
+
 **Step-by-step instructions for creating and filling a Neo4j graph database with random users and posts and running NeoBook (the social network app) local on your machine or on a server!**
 
-
 ***
+
 ##### Create and fill a graph database
 1. Run ``` git clone (url of the repository) ``` into a directory in order to download the project.
 2. Download, install **[Neo4j](https://neo4j.com/download-center/)** Desktop or Server and create a database

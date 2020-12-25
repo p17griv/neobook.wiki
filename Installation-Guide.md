@@ -27,3 +27,8 @@
 12. Open the website with your browser using the following address:
     - [http://127.0.0.1/app](http://127.0.0.1/app) (or [http://127.0.0.1/](http://127.0.0.1/) if you removed app folder)
 13. Create a new user or sign-in as an existing one with his ```id``` as 'Username' and 'Password'
+
+***
+
+##### Notes
+- Python scripts at steps '6.', '7.' & '8.'  should be executed only once.

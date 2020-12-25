@@ -19,7 +19,7 @@
 #### Running NeoBook - App
 9. Copy the 'app' folder (or only the contents of the folder) to 'htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
 10. Install '[Composer](https://getcomposer.org/download/) Dependency Manager for PHP' (on Windows)
-11. In 'app' directory (or 'htdocs' directory) run: (Creates posts with random content for each user)
+11. In 'app' directory (or 'htdocs' directory) run:
     - ```composer require neoxygen/neoclient``` command (Adds the [Neo4j Driver for PHP](https://github.com/neoxygen/neo4j-neoclient))
 12. Open the website with your browser using the following address:
     - [http://127.0.0.1/app](http://127.0.0.1/app) (or [http://127.0.0.1/](http://127.0.0.1/) if you removed app folder)

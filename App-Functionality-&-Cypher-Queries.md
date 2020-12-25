@@ -13,7 +13,7 @@ Users are able to:
    MATCH (u:User) WHERE u.id = ```Username (id)``` RETURN u.password; | Get the password (hash) for the given username (id).
 
 2. #### Register
-   ##### User gives 'First & Last Name' (Node's ```fullname```), 'Password' (Node's ```password```), 'Gender' (Node's ```gender```), 'Email' (Node's ```email```) and 'Day' - 'Month' - 'Year' (Node's ```birthDate)``` in order to sign-up to the app.
+   ##### User gives 'First & Last Name' (Node's ```fullname```), 'Password' (Node's ```password```), 'Gender' (Node's ```gender```), 'Email' (Node's ```email```) and 'Year' - 'Month' - 'Day' (Node's ```birthDate)``` in order to sign-up to the app.
 
    Cypher Query | Description
    ------------ | ------------
@@ -72,11 +72,46 @@ Users are able to:
    MATCH (u:User)-[r:FOLLOWS]->(m:User) WHERE u.id = ```logged-in user's id``` <br/> and m.id = ```user's id of current profile``` <br/> DELETE r; | Logged-in user unfollows user of current profile.
 
 10. #### Watch all user's posts of current profile
-   ##### User is able to watch all users' posts when visiting their profile pages or all his/her own posts when they're visiting their profile.
-   Cypher Query | Description
-   ------------ | ------------
-   MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p ORDER BY p.timestamp DESC LIMIT 50; | Get the 50 most recent user's posts of current profile ordered by post time.
-   MATCH (u)-[:UPLOADS]->(p:Post) WHERE p.id = ```current post's id``` RETURN u.id, u.profileImageUrl, u.fullname; | Get the user-owner of current post.
+    ##### User is able to watch all users' posts when visiting their profile pages or all his/her own posts when they're visiting their profile.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p ORDER BY p.timestamp DESC LIMIT 50; | Get the 50 most recent user's posts of current profile ordered by post time.
+    MATCH (u)-[:UPLOADS]->(p:Post) WHERE p.id = ```current post's id``` RETURN u.id, u.profileImageUrl, u.fullname; | Get the user-owner of current post.
 
+11. #### Watch all photos of user's posts of current profile
+    ##### User is able to watch all photos of users' posts when visiting their profile pages or all his/her own posts' photos when they're visiting their profile.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[:UPLOADS]->(p:Post) RETURN p ORDER BY p.timestamp DESC LIMIT 50; | Get the 50 most recent user's posts of current profile ordered by post time in order to get their photos (if they have any).
 
-   
+12. #### Watch all followers and follows
+    ##### User is able to watch all users' followers and follows when visiting their profile pages or all his/her own followers and follows when they're visiting their profile.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (m:User)-[r:FOLLOWS]->(u) RETURN count(m) as nf; | Get the number of followers.
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (m:User)-[r:FOLLOWS]->(u) RETURN m ORDER BY m.fullname; | Get all followers of current user ordered by their ```fullname```
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[r:FOLLOWS]->(m:User) RETURN count(m) as nf; | Get the number of follows.
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` <br/> MATCH (u)-[r:FOLLOWS]->(m:User) RETURN m ORDER BY m.fullname; | Get all follows of current user ordered by their ```fullname```
+
+13. #### Watch all available information about a user
+    ##### User is able to watch all users' information (Birth Date ```birthDate```, Age, City ```city```, Country ```Country```, Phone Number ```phone```, Email ```email```, Location (on a map) using ```Longitude``` & ```Latitude```, his/her Interests ```interests``` and Languages ```languages``` when visiting their profile pages or his/her own information when they're visiting their profile.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` RETURN u.fullname, u.birthDate, u.city, u.country, u.phone, u.email; | Get current user's info.
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` RETURN u.longitude, u.latitude; | Get current user's coordinates.
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` RETURN u.interests; | Get current user's interests.
+    MATCH (u:User) WHERE u.id = ```user's id of current profile``` RETURN u.languages; | Get current user's languages.
+
+14. #### Edit his/her information
+    ##### User is able to edit his/her information (Fullname ```fullname```, Birth Date ```birthDate```, City ```city``` and Phone Number ```phone```.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.fullname = '```newFullname```', u.phone = ```newPhone```, u.birthDate = '```newBirthYear``` / ```newBirthMonth``` / ```newBirthDay```', u.city = '```newCity```', u.country = '```newCountry```', u.longitude = '```newLongitude```', u.latitude = '```newLatitude```'; | Update user information.
+    
+15. #### Change his/her profile image
+    ##### User is able to change his/her profile image ```profileImageUrl``` by giving a new image URL.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.profileImageUrl = '```newProfileImageUrl```'; | Update user's profile image URL.
+
+16. 

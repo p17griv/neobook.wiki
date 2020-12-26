@@ -128,4 +128,12 @@ Users are able to:
     MATCH (u:User) WHERE u.id = ```logged-in user's id``` RETURN u.password; | Get the hash of current user's password in order to check if it matches with the given one.
     MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.password = '```new password (hashed)'; | Update user's password.
 
+18. #### Delete account
+    ##### User is able to delete his/her account from the settings menu.
+    Cypher Query | Description
+    ------------ | ------------
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[r:UPLOADS]->(p:Post) <br/> DELETE r, p; | Delete all user's posts.
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> MATCH (u)-[r:FOLLOWS]-(m:User) <br/> DELETE r; | Delete all user's follow connections.
+    MATCH (u:User {id: ```logged-in user's id```}) <br/> DELETE u; | Delete user account.
+
 ***

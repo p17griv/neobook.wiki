@@ -9,13 +9,13 @@
 2. Download, install **[Neo4j](https://neo4j.com/download-center/)** Desktop or Server and create a database
 3. Install python dependencies (Install Python 3 if you haven't)
     - ```pip install neo4j``` ([Neo4j Driver for Python](https://neo4j.com/developer/python/))
-    - ```pip install names```
+    - ```pip install names``` ([Name generator library](https://pypi.org/project/names/)) (Run as administrator if needed)
 4. Change the ```url```, ```username``` and ```password``` values in 'connect_to_db.py' file to match your server credentials.
 5. Start your neo4j database. (if you already haven't)
 6. Run the 'insert_users.py' with: (Creates 200k users with random information)
     - ```python insert_users.py``` command
 7. Run 'insert_relationships.py' with: (Creates 'follow' relations between users using 'Data/Slashdot0902.txt' relationship data.
-    - ```python insert_users.py``` command
+    - ```python insert_relationships.py``` command
 8. Run the 'insert_posts.py' with: (Creates posts with random content for each user)
     - ```python insert_posts.py``` command
     - give the minimum and maximum number of users' posts

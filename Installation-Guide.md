@@ -12,23 +12,33 @@
     - ```pip install names``` ([Name generator library](https://pypi.org/project/names/)) (Run as administrator if needed)
 4. Change the ```url```, ```username``` and ```password``` values in 'connect_to_db.py' file to match your server credentials.
 5. Start your neo4j database. (if you already haven't)
-6. Run the 'insert_users.py' with: (Creates 200k users with random information)
-    - ```python insert_users.py``` command
-7. Run 'insert_relationships.py' with: (Creates 'follow' relations between users using 'Data/Slashdot0902.txt' relationship data.
-    - ```python insert_relationships.py``` command
-8. Run the 'insert_posts.py' with: (Creates posts with random content for each user)
-    - ```python insert_posts.py``` command
-    - give the minimum and maximum number of users' posts
+6. Filling Database 
+   - [In 'Fill Database (200,000 Users)' directory]: 
+       - Run the 'insert_users.py' with: (Creates 200k users with random information)
+          - ```python insert_users.py``` command
+       - Run 'insert_relationships.py' with: (Creates 'follow' relations between users using 'Data/Slashdot0902.txt' relationship data.
+          - ```python insert_relationships.py``` command
+       - Run the 'insert_posts.py' with: (Creates posts with random content for each user)
+          - ```python insert_posts.py``` command
+          - give the minimum and maximum number of users' posts
+   - [In 'Fill Database (50 Users) - **Test Mode**' directory]:
+       - Run the 'insert_users.py' with: (Creates 50 users with random information)
+          - ```python insert_users.py``` command
+       - Run 'insert_relationships.py' with: (Creates 'follow' relations between the 50 users using 'Data/Slashdot0902.txt' relationship data.
+          - ```python insert_relationships.py``` command
+       - Run the 'insert_posts.py' with: (Creates posts with random content for each user)
+          - ```python insert_posts.py``` command
+          - give the minimum and maximum number of users' posts
 #### Running NeoBook - App
-9. Copy the 'app' folder (or only the contents of the folder) to 'htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
-10. Open the website with your browser using the following address:
+7. Copy the 'app' folder (or only the contents of the folder) to 'htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
+8. Open the website with your browser using the following address:
     - [http://127.0.0.1/app](http://127.0.0.1/app) (or [http://127.0.0.1/](http://127.0.0.1/) if you removed app folder)
-11. Create a new user or sign-in as an existing one with his ```id``` as 'Username' and 'Password'
+9. Create a new user or sign-in as an existing one with his ```id``` as 'Username' and 'Password'
 
 ***
 
 ##### Notes
-- Python scripts at steps '6.', '7.' & '8.'  should be executed only once.
+- Python scripts at step '6.' should be executed only once.
 - In some cases additional PHP dependencies may be needed:
    - Install '[Composer](https://getcomposer.org/download/) Dependency Manager for PHP' (on Windows)
    - In 'app' directory (or 'htdocs' directory) run:

@@ -13,7 +13,7 @@
 4. Change the ```url```, ```username``` and ```password``` values in 'connect_to_db.py' file to match your server credentials.
 5. Start your neo4j database. (if you already haven't)
 6. Filling Database with Dummy Data
-   - [In 'Fill Database (200,000 Users)' directory]: 
+   - **Option 1** - [In 'Fill Database (200,000 Users)' directory]: 
        - Run the 'insert_users.py' with: (Creates 200k users with random information)
           - ```python insert_users.py``` command
        - Run 'insert_relationships.py' with: (Creates 'follow' relations between users using 'Data/Slashdot0902.txt' relationship data.
@@ -21,7 +21,7 @@
        - Run the 'insert_posts.py' with: (Creates posts with random content for each user)
           - ```python insert_posts.py``` command
           - give the minimum and maximum number of users' posts
-   - [In 'Fill Database (50 Users) - **Test Mode**' directory]:
+   - **Option 2** - [In 'Fill Database (50 Users) - **Test Mode**' directory]:
        - Run the 'insert_users.py' with: (Creates 50 users with random information)
           - ```python insert_users.py``` command
        - Run 'insert_relationships.py' with: (Creates 'follow' relations between the 50 users using 'Data/Slashdot0902.txt' relationship data.

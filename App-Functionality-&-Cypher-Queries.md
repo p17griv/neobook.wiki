@@ -126,7 +126,7 @@ Users are able to:
     Cypher Query | Description
     ------------ | ------------
     MATCH (u:User) WHERE u.id = ```logged-in user's id``` RETURN u.password; | Get the hash of current user's password in order to check if it matches with the given one.
-    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.password = '```new password (hashed)'; | Update user's password.
+    MATCH (u:User) WHERE u.id = ```logged-in user's id``` <br/> SET u.password = '```new password (hashed)```'; | Update user's password.
 
 18. #### Delete account
     ##### User is able to delete his/her account from the settings menu.

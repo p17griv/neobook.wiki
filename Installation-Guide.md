@@ -36,7 +36,7 @@
           - ```python insert_posts.py``` command
           - give the minimum and maximum number of users' posts
 #### Running NeoBook - App
-7. Copy the 'app' folder (or only the contents of the folder) to 'htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
+7. Copy the 'app' folder (or only the contents of the folder) to 'xampp\htdocs' directory (if you're using [XAMPP](https://www.apachefriends.org/index.html)) or 'var/www' directory (if you're using [Apache HTTP Server](https://httpd.apache.org/download.cgi) on Linux)
 8. Open the website with your browser using the following address:
     - [http://127.0.0.1/app](http://127.0.0.1/app) (or [http://127.0.0.1/](http://127.0.0.1/) if you removed app folder)
 9. Create a new user or sign-in as an existing one with his ```id``` as 'Username' and 'Password'
